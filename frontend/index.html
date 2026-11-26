@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Control de horas trabajadas y honorarios por cliente"
+    />
+    <title>Horas por Cliente</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <!-- ENCABEZADO -->
+      <header class="header">
+        <div class="brand">
+          <div class="brand-icon">◷</div>
+          <div>
+            <h1>Horas por Cliente</h1>
+            <p>Control de tiempo y honorarios</p>
+          </div>
+        </div>
+
+        <button id="btn-resumen" class="btn-outline">↗ Copiar resumen</button>
+      </header>
+
+      <!-- RESUMEN GENERAL -->
+      <section class="summary-grid">
+        <article class="summary-card">
+          <div class="summary-label">
+            <span>Tiempo total</span>
+            <span class="summary-icon">◷</span>
+          </div>
+          <h2 id="total-tiempo">00h 00m</h2>
+          <p>Horas acumuladas en proyectos</p>
+        </article>
+
+        <article class="summary-card highlight">
+          <div class="summary-label">
+            <span>Total a cobrar</span>
+            <span class="summary-icon">＄</span>
+          </div>
+          <h2 id="total-cobrar">$ 0,00</h2>
+          <p>Importe calculado de todos los proyectos</p>
+        </article>
+      </section>
+
+      <!-- PROYECTOS -->
+      <section class="projects-section">
+        <div class="section-heading">
+          <div>
+            <h2>Mis proyectos</h2>
+            <p>Administrá tus tiempos de trabajo</p>
+          </div>
+
+          <button id="btn-nuevo-proyecto" class="btn-primary">
+            + Nuevo proyecto
+          </button>
+        </div>
+
+        <div class="toolbar">
+          <div class="currency-control">
+            <label for="moneda">Moneda</label>
+            <select id="moneda">
+              <option value="ARS">ARS ($)</option>
+              <option value="USD">USD (US$)</option>
+              <option value="EUR">EUR (€)</option>
+            </select>
+          </div>
+
+          <button id="btn-borrar-ejemplos" class="btn-danger">
+            Borrar ejemplos
+          </button>
+        </div>
+
+        <!-- LISTA DE PROYECTOS -->
+        <div id="lista-proyectos" class="projects-list">
+          <div class="loading">Cargando proyectos...</div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Horas por Cliente · Gestión simple de tu tiempo</p>
+      </footer>
+    </main>
+
+    <!-- MODAL NUEVO PROYECTO -->
+    <div id="modal-proyecto" class="modal hidden">
+      <div class="modal-card">
+        <div class="modal-header">
+          <div>
+            <h2 id="modal-titulo">Nuevo proyecto</h2>
+            <p>Completá los datos del proyecto</p>
+          </div>
+          <button id="btn-cerrar-modal" class="btn-close">×</button>
+        </div>
+
+        <form id="form-proyecto">
+          <input type="hidden" id="proyecto-id" />
+
+          <label for="nombre-proyecto">Nombre del proyecto</label>
+          <input
+            type="text"
+            id="nombre-proyecto"
+            placeholder="Ej: Diseño de página web"
+            required
+          />
+
+          <label for="cliente-proyecto">Cliente</label>
+          <input
+            type="text"
+            id="cliente-proyecto"
+            placeholder="Ej: Empresa ABC"
+            required
+          />
+
+          <label for="tarifa-proyecto">Tarifa por hora</label>
+          <input
+            type="number"
+            id="tarifa-proyecto"
+            min="0"
+            step="0.01"
+            placeholder="Ej: 15000"
+            required
+          />
+
+          <div class="modal-actions">
+            <button type="button" id="btn-cancelar" class="btn-outline">
+              Cancelar
+            </button>
+            <button type="submit" class="btn-primary">Guardar proyecto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

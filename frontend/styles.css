@@ -1,0 +1,543 @@
+:root {
+  --bg: #0c1424;
+  --card: #151f31;
+  --card-light: #1b293d;
+  --border: #29384d;
+  --text: #edf3fa;
+  --muted: #91a0b5;
+  --primary: #35c9b4;
+  --primary-hover: #28ad9b;
+  --danger: #e36e79;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.container {
+  width: min(1120px, 92%);
+  margin: auto;
+  padding: 45px 0;
+}
+
+/* ENCABEZADO */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand-icon {
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  background: rgba(53, 201, 180, 0.13);
+  color: var(--primary);
+  font-size: 32px;
+}
+
+.brand h1 {
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand p,
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* BOTONES */
+
+.btn-primary,
+.btn-outline,
+.btn-danger {
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: #09201e;
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-outline:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.btn-danger {
+  background: rgba(227, 110, 121, 0.09);
+  color: var(--danger);
+  border: 1px solid rgba(227, 110, 121, 0.25);
+}
+
+.btn-danger:hover {
+  background: rgba(227, 110, 121, 0.18);
+}
+
+/* RESUMEN */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 45px;
+}
+
+.summary-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 25px;
+}
+
+.summary-card.highlight {
+  border-color: rgba(53, 201, 180, 0.35);
+  background: linear-gradient(135deg, #172d37, #151f31);
+}
+
+.summary-label {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 14px;
+  align-items: center;
+}
+
+.summary-icon {
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.summary-card h2 {
+  font-size: 34px;
+  margin: 17px 0 8px;
+  letter-spacing: -1px;
+}
+
+.summary-card p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* PROYECTOS */
+
+.projects-section {
+  margin-top: 15px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-heading h2 {
+  font-size: 21px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 15px;
+}
+
+.currency-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.currency-control label {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+select {
+  background: var(--card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 9px 12px;
+  outline: none;
+}
+
+/* LISTA */
+
+.projects-list {
+  display: grid;
+  gap: 16px;
+}
+
+.loading,
+.empty-state {
+  background: var(--card);
+  border: 1px dashed var(--border);
+  border-radius: 13px;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--muted);
+}
+
+.empty-state h3 {
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+/* TARJETAS DE PROYECTOS */
+
+.project-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 23px;
+}
+
+.project-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.project-info h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.project-info p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.project-rate {
+  text-align: right;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.project-rate strong {
+  display: block;
+  color: var(--text);
+  font-size: 15px;
+  margin-top: 4px;
+}
+
+.timer-area {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 25px 0;
+  padding: 20px;
+  border-radius: 11px;
+  background: var(--card-light);
+}
+
+.timer-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 7px;
+}
+
+.timer {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer.running {
+  color: var(--primary);
+}
+
+.timer-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-timer {
+  border: none;
+  background: var(--primary);
+  color: #09201e;
+  border-radius: 8px;
+  padding: 10px 17px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.btn-pause {
+  background: #35465c;
+  color: white;
+}
+
+.project-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.project-total {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.project-total strong {
+  color: var(--primary);
+  display: block;
+  font-size: 21px;
+  margin-top: 5px;
+}
+
+.project-tools {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.btn-small {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  padding: 8px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+}
+
+.btn-small:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+/* MODAL */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(5px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.modal-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  width: 100%;
+  max-width: 450px;
+  padding: 27px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.modal-header h2 {
+  font-size: 21px;
+}
+
+.modal-header p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.btn-close {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-size: 27px;
+}
+
+#form-proyecto {
+  display: flex;
+  flex-direction: column;
+}
+
+#form-proyecto label {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 13px 0 7px;
+}
+
+#form-proyecto input {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  outline: none;
+}
+
+#form-proyecto input:focus {
+  border-color: var(--primary);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+/* PIE */
+
+footer {
+  text-align: center;
+  margin-top: 45px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+  .container {
+    padding: 25px 0;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .brand h1 {
+    font-size: 19px;
+  }
+
+  .header > .btn-outline {
+    font-size: 0;
+    padding: 12px;
+  }
+
+  .summary-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .summary-card h2 {
+    font-size: 29px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .section-heading h2 {
+    font-size: 18px;
+  }
+
+  .section-heading .btn-primary {
+    font-size: 11px;
+    padding: 10px;
+  }
+
+  .toolbar {
+    flex-wrap: wrap;
+  }
+
+  .timer-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+    padding: 20px;
+    border-radius: 11px;
+    background: var(--card-light);
+    min-height: 105px;
+    box-sizing: border-box;
+  }
+
+  .timer {
+    font-size: 28px;
+  }
+
+  .timer-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: nowrap;
+    justify-content: flex-end;
+    flex-shrink: 0;
+    min-width: 120px;
+  }
+
+  .timer-actions button {
+    flex: 1;
+  }
+
+  .project-card {
+    padding: 17px;
+    position: relative;
+    box-sizing: border-box;
+    transform: none;
+    transition:
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
+  }
+}
