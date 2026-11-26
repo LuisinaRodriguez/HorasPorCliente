@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:3000/api";
+const API_URL = "https://horasporcliente.onrender.com/api";
 
 let proyectos = [];
 let monedaActual = "ARS";
